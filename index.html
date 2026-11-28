@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRecycle - Doorstep E-Waste Pickup Booking &amp; Recycling</title>
+    <meta name="description" content="Schedule doorstep e-waste pickups, calculate eco-reward points by device category, and learn about hazardous lead, mercury, and cadmium landfill risks.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-header">
+            <a href="#dashboard" class="logo" data-nav="dashboard">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+                        <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+                        <path d="m14 16-3 3 3 3"/>
+                        <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+                        <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+                        <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+                    </svg>
+                </span>
+                <span class="logo-text-wrap">
+                    <span class="logo-text">EcoRecycle</span>
+                    <span class="logo-subtitle">Doorstep E-Waste Pickup</span>
+                </span>
+            </a>
+            <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="nav-list" aria-label="Application sections">
+            <button type="button" class="nav-btn active" data-page="dashboard" aria-current="page">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/>
+                    <rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button type="button" class="nav-btn" data-page="book">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M10 16h4"/><path d="M12 14v4"/>
+                </svg>
+                <span>Book Pickup</span>
+            </button>
+            <button type="button" class="nav-btn" data-page="mypickups">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                    <path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                    <circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
+                </svg>
+                <span>My Pickups</span>
+            </button>
+            <button type="button" class="nav-btn" data-page="rewards">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                    <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                </svg>
+                <span>Eco Rewards</span>
+            </button>
+            <button type="button" class="nav-btn" data-page="learn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                    <path d="M12 8v4"/><path d="M12 16h.01"/>
+                </svg>
+                <span>Hazard Guide</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-callout">
+                <p class="callout-eyebrow">Certified Diversion</p>
+                <p class="callout-copy">Zero heavy-metal electronics sent to municipal landfills.</p>
+            </div>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">
+                <svg class="theme-icon-dark" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+                <svg class="theme-icon-light" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                </svg>
+                <span id="themeLabel">Switch to Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="main-content">
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                    </svg>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="top-bar-right">
+                <button type="button" class="reward-chip" id="topRewardChip" title="Open Eco Rewards">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    <span class="mono-num" id="topPointsBadge">430</span>
+                    <span>Points</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="quickBookTopBtn">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/><path d="M12 5v14"/>
+                    </svg>
+                    <span>Book Pickup</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-body">
+            <!-- ==================== DASHBOARD PAGE ==================== -->
+            <section class="page active" id="page-dashboard" aria-label="Dashboard overview">
+                <div class="hero-panel">
+                    <div class="hero-main">
+                        <h2>Keep heavy metals out of neighborhood landfills</h2>
+                        <p class="hero-lead">Select obsolete phones, laptops, batteries, and cables for scheduled doorstep pickup. Earn verified eco-reward points and prevent toxic lead, mercury, and cadmium leaching.</p>
+                        <div class="hero-actions">
+                            <button type="button" class="btn btn-primary" data-goto="book">Schedule Doorstep Pickup</button>
+                            <button type="button" class="btn btn-secondary" data-goto="learn">Read Hazard Guide</button>
+                        </div>
+                    </div>
+                    <div class="hero-steps" aria-label="Pickup workflow summary">
+                        <div class="hero-step-item">
+                            <span class="hero-step-num mono-num">01</span>
+                            <div>
+                                <strong>Itemize unused devices</strong>
+                                <span>Add quantities for phones, laptops, batteries, cables, and peripherals.</span>
+                            </div>
+                        </div>
+                        <div class="hero-step-item">
+                            <span class="hero-step-num mono-num">02</span>
+                            <div>
+                                <strong>Schedule a doorstep slot</strong>
+                                <span>Choose your pickup date and window to receive an itemized collection receipt.</span>
+                            </div>
+                        </div>
+                        <div class="hero-step-item">
+                            <span class="hero-step-num mono-num">03</span>
+                            <div>
+                                <strong>Track diversion and points</strong>
+                                <span>Keep lead, mercury, and cadmium out of soil while building household rewards.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary KPI Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="summary-head">
+                            <span class="summary-label">Total Items Recycled</span>
+                            <span class="summary-icon-badge badge-emerald" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="summary-value mono-num" id="dashTotalItems">11</p>
+                        <p class="summary-subtext">Across smartphones, batteries, and cables</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-head">
+                            <span class="summary-label">Active Scheduled Pickups</span>
+                            <span class="summary-icon-badge badge-sky" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="summary-value mono-num" id="dashScheduled">2</p>
+                        <p class="summary-subtext">Confirmed doorstep collection slots</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-head">
+                            <span class="summary-label">Eco-Reward Points</span>
+                            <span class="summary-icon-badge badge-amber" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="summary-value mono-num" id="dashPoints">430</p>
+                        <p class="summary-subtext" id="dashTierHint">Green Advocate tier</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-head">
+                            <span class="summary-label">Hazardous Weight Diverted</span>
+                            <span class="summary-icon-badge badge-crimson" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="summary-value mono-num" id="dashToxinsKg">4.2 kg</p>
+                        <p class="summary-subtext">Toxic metals kept out of soil</p>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Upcoming Pickups</h2>
+                            <button type="button" class="link-btn" data-goto="mypickups">View All Pickups</button>
+                        </div>
+                        <div class="card-body" id="dashUpcomingList"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Recycled Gadget Mix</h2>
+                            <button type="button" class="link-btn" data-goto="book">Add Items</button>
+                        </div>
+                        <div class="card-body" id="dashCategoryBreakdown"></div>
+                    </div>
+                </div>
+
+                <!-- Toxic Metals Prevented Bar -->
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h2>Hazardous Substance Diversion</h2>
+                        <button type="button" class="link-btn" data-goto="learn">Explore Full Hazard Risks</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="impact-grid" id="dashImpactGrid">
+                            <div class="impact-stat">
+                                <span class="impact-tag">Pb</span>
+                                <div>
+                                    <strong class="mono-num" id="impLead">2.1 kg Lead Diverted</strong>
+                                    <span>From monitors, solder joints, and circuit boards</span>
+                                </div>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="impact-tag">Li</span>
+                                <div>
+                                    <strong class="mono-num" id="impLithium">1.4 kg Battery Cells</strong>
+                                    <span>From swollen power banks and laptop packs</span>
+                                </div>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="impact-tag">Cd</span>
+                                <div>
+                                    <strong class="mono-num" id="impCadmium">0.7 kg Cadmium &amp; Mercury</strong>
+                                    <span>From rechargeable cells, lamps, and relays</span>
+                                </div>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="impact-tag">Cu</span>
+                                <div>
+                                    <strong class="mono-num" id="impCopper">1.8 kg Metals Recovered</strong>
+                                    <span>Reusable copper, gold, and aluminum fraction</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== BOOK PICKUP PAGE ==================== -->
+            <section class="page" id="page-book" aria-label="Book doorstep pickup">
+                <div class="booking-layout">
+                    <!-- Left: E-Waste Item Selector -->
+                    <div class="card selector-card">
+                        <div class="card-header card-header-wrap">
+                            <div>
+                                <h2>1. Select E-Waste Items</h2>
+                                <p class="card-subtitle">Choose quantities for each category to calculate your eco-reward points.</p>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-xs" id="clearItemsBtn">Clear Quantities</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="category-pills" id="itemCategoryFilter" role="group" aria-label="Filter item categories">
+                                <button type="button" class="filter-pill active" data-cat="all">All Categories</button>
+                                <button type="button" class="filter-pill" data-cat="compute">Mobile &amp; Compute</button>
+                                <button type="button" class="filter-pill" data-cat="power">Batteries &amp; Power</button>
+                                <button type="button" class="filter-pill" data-cat="peripherals">Peripherals &amp; Screens</button>
+                            </div>
+
+                            <div class="item-selector-grid" id="itemSelectorGrid"></div>
+
+                            <div class="live-points-banner" id="pointsPreviewBanner" aria-live="polite">
+                                <div class="live-points-main">
+                                    <span class="live-points-label">Estimated Eco-Reward Points</span>
+                                    <strong class="live-points-value mono-num" id="previewPoints">0 Points</strong>
+                                </div>
+                                <div class="live-points-meta">
+                                    <span class="mono-num" id="previewMeta">0 items selected (0.0 kg hazardous e-waste)</span>
+                                </div>
+                            </div>
+                            <p class="error-msg" id="errItems" role="alert"></p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Doorstep Pickup Form -->
+                    <div class="card form-card">
+                        <div class="card-header">
+                            <div>
+                                <h2>2. Doorstep Pickup Details</h2>
+                                <p class="card-subtitle">Enter customer address, contact number, and preferred pickup date.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <form id="pickupForm" novalidate>
+                                <div class="form-group">
+                                    <label for="customerName">Customer Name <span class="required-mark" aria-hidden="true">*</span></label>
+                                    <input type="text" id="customerName" name="customerName" autocomplete="name" placeholder="e.g., Rohan Sharma" required aria-describedby="errName">
+                                    <span class="error-msg" id="errName"></span>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="customerPhone">Contact Number <span class="required-mark" aria-hidden="true">*</span></label>
+                                        <input type="tel" id="customerPhone" name="customerPhone" autocomplete="tel" placeholder="+91 98765 43210" required aria-describedby="errPhone">
+                                        <span class="error-msg" id="errPhone"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="customerEmail">Email Address (Optional)</label>
+                                        <input type="email" id="customerEmail" name="customerEmail" autocomplete="email" placeholder="rohan@example.com" aria-describedby="errEmail">
+                                        <span class="error-msg" id="errEmail"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="pickupAddress">Doorstep Street Address &amp; Landmark <span class="required-mark" aria-hidden="true">*</span></label>
+                                    <textarea id="pickupAddress" name="pickupAddress" rows="3" autocomplete="street-address" placeholder="House / Flat No., Street, Sector, City, PIN Code" required aria-describedby="errAddress"></textarea>
+                                    <span class="error-msg" id="errAddress"></span>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="pickupDate">Preferred Pickup Date <span class="required-mark" aria-hidden="true">*</span></label>
+                                        <input type="date" id="pickupDate" name="pickupDate" required aria-describedby="errDate">
+                                        <span class="error-msg" id="errDate"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="pickupSlot">Collection Time Window <span class="required-mark" aria-hidden="true">*</span></label>
+                                        <select id="pickupSlot" name="pickupSlot" required aria-describedby="errSlot">
+                                            <option value="">Choose a time window</option>
+                                            <option value="9:00 AM - 12:00 PM">Morning (9:00 AM - 12:00 PM)</option>
+                                            <option value="12:00 PM - 3:00 PM">Afternoon (12:00 PM - 3:00 PM)</option>
+                                            <option value="3:00 PM - 6:00 PM">Evening (3:00 PM - 6:00 PM)</option>
+                                            <option value="6:00 PM - 8:00 PM">Late Evening (6:00 PM - 8:00 PM)</option>
+                                        </select>
+                                        <span class="error-msg" id="errSlot"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="pickupNotes">Handling Notes (Optional)</label>
+                                    <input type="text" id="pickupNotes" name="pickupNotes" placeholder="e.g., Swollen power bank packed separately, call on arrival">
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="reset" class="btn btn-secondary">Reset Form</button>
+                                    <button type="submit" class="btn btn-primary btn-submit">Confirm Doorstep Pickup</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MY PICKUPS PAGE ==================== -->
+            <section class="page" id="page-mypickups" aria-label="My scheduled pickups">
+                <div class="page-toolbar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <input type="search" id="pickupSearch" placeholder="Search by ID, name, address, or gadget..." aria-label="Search pickups">
+                    </div>
+                    <select class="filter-select" id="pickupStatusFilter" aria-label="Filter pickups by status">
+                        <option value="all">All Pickups</option>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="picked">Picked Up</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <button type="button" class="btn btn-secondary" id="resetDemoBtn">Restore Sample Pickups</button>
+                </div>
+
+                <div class="pickups-list" id="pickupsList"></div>
+            </section>
+
+            <!-- ==================== ECO REWARDS PAGE ==================== -->
+            <section class="page" id="page-rewards" aria-label="Eco-reward calculator and tiers">
+                <div class="rewards-hero">
+                    <div class="reward-ring-container">
+                        <svg class="reward-ring" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                            <circle class="ring-fill" id="rewardRingFill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+                        </svg>
+                        <div class="ring-center">
+                            <span class="ring-points mono-num" id="rewardsPtsDisplay">430</span>
+                            <span class="ring-label">Points</span>
+                        </div>
+                    </div>
+                    <div class="rewards-info">
+                        <span class="tier-pill" id="rewardsTierLabel">Green Advocate</span>
+                        <h2>Eco-Reward Points Balance</h2>
+                        <p id="rewardsNextTierNote">70 points remaining to reach Planet Guardian status.</p>
+                    </div>
+                </div>
+
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h2>Reward Points Per Gadget Category</h2>
+                        <span class="header-meta">Values per functional or non-functional unit</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="points-table" id="pointsTable"></div>
+                    </div>
+                </div>
+
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h2>Recycling Milestone Tiers</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="tiers-grid" id="tiersGrid"></div>
+                    </div>
+                </div>
+
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h2>Points Earned History</h2>
+                    </div>
+                    <div class="card-body" id="rewardsHistory"></div>
+                </div>
+            </section>
+
+            <!-- ==================== HAZARD GUIDE / LEARN PAGE ==================== -->
+            <section class="page" id="page-learn" aria-label="Hazardous e-waste education">
+                <div class="learn-banner">
+                    <div>
+                        <h2>Why Household E-Waste Belongs Outside Regular Trash</h2>
+                        <p>When broken phones, batteries, and circuit boards are compacted in municipal waste, heavy metals and flame retardants fracture into soil leachate, groundwater aquifers, and open-burn smoke.</p>
+                    </div>
+                </div>
+
+                <div class="learn-stats">
+                    <div class="learn-stat-card">
+                        <span class="ls-num mono-num">70%</span>
+                        <span class="ls-label">Share of toxic heavy metals in landfills linked to discarded electronics</span>
+                    </div>
+                    <div class="learn-stat-card">
+                        <span class="ls-num mono-num">22.3%</span>
+                        <span class="ls-label">E-waste formally documented as recycled worldwide per UN estimates</span>
+                    </div>
+                    <div class="learn-stat-card">
+                        <span class="ls-num mono-num">62M t</span>
+                        <span class="ls-label">Annual global electronic waste volume rising year over year</span>
+                    </div>
+                    <div class="learn-stat-card">
+                        <span class="ls-num mono-num">1,000+</span>
+                        <span class="ls-label">Regulated chemical compounds inside consumer electronics</span>
+                    </div>
+                </div>
+
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <div>
+                            <h2>Hazardous Substances Accordion</h2>
+                            <p class="card-subtitle">Expand each material to read where it hides in devices and how it contaminates landfills.</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="accordion" id="hazardAccordion"></div>
+                    </div>
+                </div>
+
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h2>Accepted Household E-Waste Categories</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="recycle-grid" id="recycleGrid"></div>
+                    </div>
+                </div>
+
+                <div class="dos-donts-grid mt-24">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="heading-success">Safe Preparation Checklist</h2>
+                        </div>
+                        <div class="card-body">
+                            <ul class="eco-list list-do">
+                                <li>Back up personal files and factory-reset smartphones and laptops before pickup.</li>
+                                <li>Tape exposed terminals on loose lithium-ion cells or swollen power banks.</li>
+                                <li>Bundle chargers, adapters, and copper cables together in a dry cardboard box.</li>
+                                <li>Hand over cracked screens intact without breaking the glass panel further.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="heading-danger">Disposal Practices to Avoid</h2>
+                        </div>
+                        <div class="card-body">
+                            <ul class="eco-list list-dont">
+                                <li>Do not place batteries, cables, or old phones inside wet or dry domestic trash bags.</li>
+                                <li>Do not puncture, crush, or disassemble swollen battery packs indoors.</li>
+                                <li>Do not burn plastic wire insulation to extract internal copper wiring.</li>
+                                <li>Do not pour leaked battery electrolyte down household sinks or storm drains.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal" tabindex="-1">
+            <div class="modal-header">
+                <h2 id="modalTitle">Confirm Action</h2>
+                <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer" id="modalFooter">
+                <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button type="button" class="btn btn-primary" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pickup Receipt Modal -->
+    <div class="modal-overlay" id="receiptOverlay" role="dialog" aria-modal="true" aria-labelledby="receiptHeading" aria-hidden="true">
+        <div class="modal receipt-modal" tabindex="-1">
+            <div class="modal-header">
+                <h2 id="receiptHeading">Doorstep Pickup Receipt</h2>
+                <button type="button" class="modal-close" id="receiptClose" aria-label="Close receipt">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="receiptBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="printReceiptBtn">Print Receipt</button>
+                <button type="button" class="btn btn-primary" id="receiptDoneBtn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Region -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
